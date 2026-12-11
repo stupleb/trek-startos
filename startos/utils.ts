@@ -13,13 +13,13 @@ const dbFile = '/app/data/travel.db'
 
 export const trekMounts = sdk.Mounts.of()
   .mountVolume({
-    volumeId: 'data',
+    volume: sdk.volumes.data,
     subpath: null,
     mountpoint: '/app/data',
     readonly: false,
   })
   .mountVolume({
-    volumeId: 'uploads',
+    volume: sdk.volumes.uploads,
     subpath: null,
     mountpoint: '/app/uploads',
     readonly: false,

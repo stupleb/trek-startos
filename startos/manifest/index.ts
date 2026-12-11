@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['startos', 'data', 'uploads'],
   images: {
     trek: {
-      source: { dockerTag: 'mauriceboe/trek:5.2.2' },
+      source: { dockerTag: 'mauriceboe/trek:5.3.0' },
       arch: ['x86_64', 'aarch64'],
     },
   },
