@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '5.3.0:0',
+  version: '5.3.0:1',
   releaseNotes: {
     en_US:
-      'Updated TREK to 5.3.0, which fixes 19 security issues. Collections become Places, the Atlas shows a 3D globe, Journeys can be shared with public links, and the app is redesigned for phones and desktops. Full release notes: https://github.com/liketrek/TREK/releases/tag/v5.3.0',
+      'A service asking to read a TREK account can now show the Approve Access task on its own page.',
     es_ES:
-      'TREK se actualizó a 5.3.0, que corrige 19 problemas de seguridad. Las colecciones pasan a ser Lugares, el Atlas muestra un globo en 3D, las travesías se pueden compartir con enlaces públicos y la aplicación tiene un diseño nuevo para móviles y ordenadores. Notas completas: https://github.com/liketrek/TREK/releases/tag/v5.3.0',
+      'Un servicio que solicita leer una cuenta de TREK ahora puede mostrar la tarea de aprobación de acceso en su propia página.',
     de_DE:
-      'TREK wurde auf 5.3.0 aktualisiert. Die Version behebt 19 Sicherheitsprobleme. Aus Sammlungen werden Orte, der Atlas zeigt einen 3D-Globus, Journeys lassen sich über öffentliche Links teilen, und die App ist für Smartphones und Desktop neu gestaltet. Vollständige Versionshinweise: https://github.com/liketrek/TREK/releases/tag/v5.3.0',
+      'Ein Dienst, der ein TREK-Konto lesen möchte, kann die Aufgabe zur Zugriffsgenehmigung jetzt auf seiner eigenen Seite anzeigen.',
     pl_PL:
-      'Zaktualizowano TREK do 5.3.0, które usuwa 19 problemów z bezpieczeństwem. Kolekcje stają się Miejscami, Atlas pokazuje globus 3D, dziennikiem podróży można się dzielić przez publiczne linki, a aplikacja ma nowy wygląd na telefonach i komputerach. Pełne informacje o wydaniu: https://github.com/liketrek/TREK/releases/tag/v5.3.0',
+      'Usługa prosząca o odczyt konta TREK może teraz pokazać zadanie zatwierdzenia dostępu na własnej stronie.',
     fr_FR:
-      "TREK passe en 5.3.0, qui corrige 19 problèmes de sécurité. Les collections deviennent les Lieux, l'Atlas affiche un globe en 3D, les journaux de voyage se partagent par des liens publics et l'application est repensée pour mobile et ordinateur. Notes de version complètes : https://github.com/liketrek/TREK/releases/tag/v5.3.0",
+      "Un service qui demande à lire un compte TREK peut désormais afficher la tâche d'approbation de l'accès sur sa propre page.",
   },
   migrations: {
     up: async ({ effects }) => {},

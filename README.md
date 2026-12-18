@@ -136,7 +136,7 @@ After its first start, the package sets TREK's **Password Registration** setting
 
 - **Changes:** `SMTP_*`; while set, these override the mail settings in TREK's **Admin → Settings**. Disabled leaves TREK's own mail settings in charge.
 
-**Request Access**, **Approve Access** and **Revoke Access** are hidden and not user-facing. Another service runs **Request Access** with the SHA-256 of a TREK API key it generated, that key's first 13 characters, and the read scopes it wants; the package raises a task on **Approve Access**, where the user picks the TREK account or denies. Approving writes the key into that account as a read-only API key named `StartOS: <service>`; it then appears under the account's **Settings → Integrations** in TREK, where it can be deleted. A TREK account holds at most ten API keys. **Revoke Access** deletes the service's key or withdraws its request.
+**Request Access**, **Approve Access** and **Revoke Access** are hidden and not user-facing. Another service runs **Request Access** with the SHA-256 of a TREK API key it generated, that key's first 13 characters, and the read scopes it wants; the package raises a task on **Approve Access**, where the user picks the TREK account or denies. A service that passes `noTask` raises that task itself, on its own page, and the package raises none; the result's value is the request's id, which that task names in `request`. Approving writes the key into that account as a read-only API key named `StartOS: <service>`; it then appears under the account's **Settings → Integrations** in TREK, where it can be deleted. A TREK account holds at most ten API keys. **Revoke Access** deletes the service's key or withdraws its request.
 
 ## Tasks
 
@@ -144,7 +144,7 @@ After its first start, the package sets TREK's **Password Registration** setting
 | -------------------- | ----------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
 | Reset Admin Password | on install                                                                                | important | running the action once; never returns                                |
 | Set Primary URL      | no primary URL is stored, or the stored one is no longer one of the interface's addresses | important | choosing an address; clears itself when the stored address comes back |
-| Approve Access       | a service runs **Request Access**                                                         | important | approving or denying that request, or the service withdrawing it      |
+| Approve Access       | a service runs **Request Access** without `noTask`                                        | important | approving or denying that request, or the service withdrawing it      |
 
 None is critical: TREK always starts, and its controls stay available.
 
