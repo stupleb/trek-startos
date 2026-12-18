@@ -13,6 +13,24 @@ import { approveAccess } from './approveAccess'
 
 const { InputSpec, Value } = sdk
 
+// What the requesting service names in the Approve Access task it raises.
+const requestResult = (requestId: string) =>
+  ({
+    version: '1',
+    title: i18n('Request Access'),
+    message: null,
+    result: {
+      type: 'single',
+      name: i18n('Request Access'),
+      description: null,
+      value: requestId,
+      masked: false,
+      copyable: false,
+      qr: false,
+      launchable: false,
+    },
+  }) as const
+
 export const requestAccess = sdk.Action.withInput(
   'request-access',
 
@@ -73,6 +91,7 @@ export const requestAccess = sdk.Action.withInput(
         )
         .nullish(),
     ),
+    noTask: Value.hidden(z.boolean().nullish()),
   }),
 
   async () => null,
@@ -93,7 +112,7 @@ export const requestAccess = sdk.Action.withInput(
         ) {
           throw new Error(i18n('This key was already requested'))
         }
-        return null
+        return requestResult(accessRequestId(existing))
       }
 
       const request = {
@@ -110,6 +129,7 @@ export const requestAccess = sdk.Action.withInput(
         effects,
         (s) => s && { ...s, dependentKeys: [...s.dependentKeys, request] },
       )
+      if (input.noTask) return requestResult(requestId)
       await sdk.action.createOwnTask(effects, approveAccess, 'important', {
         reason: i18n('${packageId} is asking to read trips in a TREK account', {
           packageId: requesterName(request),
@@ -123,7 +143,7 @@ export const requestAccess = sdk.Action.withInput(
         },
       })
 
-      return null
+      return requestResult(requestId)
     })
   },
 )
