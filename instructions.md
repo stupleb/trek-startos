@@ -32,7 +32,7 @@ The web app, and the same address on a phone, which you can add to the home scre
 
 Immich, AirTrail and Dawarich connect from inside TREK: turn on **Allow local services**, switch the add-on on under **Admin → Addons**, then each person enters the service's address and an API key of their own under **Settings → Integrations**.
 
-When another service on this server asks to read trips in TREK, a task appears here on TREK. Running it lets you pick which TREK account it may read, or deny the request. The key it gets can only read, and it shows up in that account's **Settings → Integrations**, where it can be deleted.
+When another service on this server asks to read trips in TREK, a task appears, here on TREK or on that service's own page. Running it lets you pick which TREK account it may read, or deny the request. The key it gets can only read, and it shows up in that account's **Settings → Integrations**, where it can be deleted.
 
 ### Searches and your home IP
 
